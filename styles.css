@@ -483,6 +483,25 @@ html, body {
   color: var(--muted);
   margin-top: 6px;
 }
+.colophon-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: -12px;
+}
+.colophon-links a {
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s, color 0.15s;
+}
+.colophon-links a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--brass);
+}
 
 /* =========================================================================
    HOROLOGICAL CURSOR & DRAFTING FX CANVAS

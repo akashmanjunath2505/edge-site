@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security &amp; Air-Gap Architecture — The Edge Company</title>
+  <meta name="description" content="How The Edge Company guarantees 0.0% cloud dependency: 127.0.0.1 loopback binding, SHA-256 ledger hashing, read-only DuckDB citation grounding, and offline Ed25519 licensing." />
+  <link rel="canonical" href="https://edge.fadingeek.com/security.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#F7F6F2" />
+  <style>
+    :root { --paper:#f7f6f2; --surface:#fff; --grid:rgba(20,25,31,.055); --border:#e3e0d8; --border-hi:#cbc6ba; --ink:#14191f; --ink-2:#47505a; --muted:#767d86; --sage:#4a6156; --sage-bg:#edf3f0; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Inter",system-ui,-apple-system,sans-serif; color:var(--ink); background-color:var(--paper); background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px); background-size:96px 96px; line-height:1.65; }
+    header { max-width:780px; margin:0 auto; padding:28px 24px 0; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .pill { font-family:var(--mono); font-size:11px; color:var(--sage); background:var(--sage-bg); border:1px solid #c5d7ce; padding:4px 10px; border-radius:999px; }
+    main { max-width:780px; margin:36px auto 80px; padding:0 24px; }
+    .card { background:var(--surface); border:1px solid var(--border-hi); border-radius:14px; padding:36px 38px; box-shadow:0 14px 34px rgba(20,25,31,.05); }
+    .eyebrow { font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+    h1 { margin:0 0 12px; font-size:clamp(24px,3.6vw,34px); font-weight:600; letter-spacing:-.025em; line-height:1.18; }
+    h2 { margin:28px 0 8px; font-size:17px; font-weight:600; letter-spacing:-.01em; }
+    p, li { color:var(--ink-2); font-size:14.5px; }
+    ul { padding-left:18px; }
+    li { margin-bottom:6px; }
+    code { font-family:var(--mono); font-size:12.5px; background:#f1efe9; padding:2px 6px; border-radius:4px; color:var(--ink); }
+    footer { max-width:780px; margin:0 auto 48px; padding:0 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-family:var(--mono); font-size:11px; color:var(--muted); }
+    footer a { color:var(--ink-2); text-decoration:none; }
+    footer a:hover { text-decoration:underline; }
+    @media (max-width:640px) { .card { padding:24px 20px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="logo.svg" width="24" height="24" alt="The Edge Company" /> The Edge Company</a>
+    <span class="pill">● 127.0.0.1 LOOPBACK ONLY</span>
+  </header>
+  <main>
+    <article class="card">
+      <div class="eyebrow">Security &amp; Sovereign Architecture</div>
+      <h1>Zero-Cloud Verification by Design</h1>
+      <p>Every product shipped by The Edge Company—starting with <strong>ForensicAudit v1.2.0</strong>—is engineered to operate cleanly on an air-gapped workstation with Wi-Fi and Ethernet physically disconnected.</p>
+
+      <h2>1. Strict Loopback Binding (127.0.0.1)</h2>
+      <ul>
+        <li>The local quantized LLM sidecar (<code>llama-server</code>) and desktop IPC bind exclusively to <code>127.0.0.1</code>.</li>
+        <li>No third-party AI APIs, no cloud storage buckets, no crash-reporting SDKs, and no background telemetry pings exist in the binary.</li>
+        <li>Auditors can independently verify zero outbound traffic using standard OS socket inspection (<code>ss -tulpn</code> / <code>netstat</code>) or by running a full engagement offline.</li>
+      </ul>
+
+      <h2>2. Deterministic Math &amp; Citation Grounding</h2>
+      <ul>
+        <li>100% of financial arithmetic, split-invoice clustering, duplicate detection, and GSTR-2B reconciliation runs in deterministic local <strong>DuckDB SQL</strong> (<code>R001–R044</code>).</li>
+        <li>Every ingested source file is cryptographically fingerprinted with <strong>SHA-256</strong> on import.</li>
+        <li>Local LLM reasoning uses read-only <code>ToolBox</code> queries against DuckDB; any citation not observed verbatim in non-truncated tool output is stripped and downgraded.</li>
+      </ul>
+
+      <h2>3. Offline Cryptographic Licensing</h2>
+      <ul>
+        <li>Machine licenses (<code>license.edge</code>) are verified 100% offline inside the compiled <strong>Rust Tauri v2</strong> layer using <strong>Ed25519</strong> signatures and a 2-of-3 hardware signal match.</li>
+        <li>No license server phone-home is ever required. Operational usage counts (<code>usage_ledger</code>) store zero client names, GSTINs, or financial figures.</li>
+      </ul>
+
+      <h2>4. Vulnerability Disclosure</h2>
+      <p>To report a security issue, email <a href="mailto:hello@edge.fadingeek.com" style="color:#4a6156;">hello@edge.fadingeek.com</a>. Our RFC 9116 policy is published at <a href="/.well-known/security.txt" style="color:#4a6156;">/.well-known/security.txt</a>.</p>
+    </article>
+  </main>
+  <footer>
+    <span>THE EDGE COMPANY · AIR-GAPPED DETERMINISTIC INFRASTRUCTURE</span>
+    <span><a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
+  </footer>
+</body>
+</html>

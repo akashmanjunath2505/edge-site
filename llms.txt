@@ -1,0 +1,30 @@
+# The Edge Company
+
+> Air-Gapped, Deterministic AI for Regulated Work.
+
+Website: https://edge.fadingeek.com
+Contact: hello@edge.fadingeek.com
+Security Policy: https://edge.fadingeek.com/security.html
+
+## Overview
+The Edge Company builds 100% local, standalone, autonomous desktop software for regulated businesses—starting with Forensic Auditing for Chartered Accountants and Local AI Candidate Sourcing—compounding into the Sovereign Deterministic Runtime (`edge-kernel`).
+
+## Architecture Principles
+- **100% Local & Loopback-Only:** Zero cloud APIs, zero telemetry. All local inference (`llama-server`) and IPC bind strictly to `127.0.0.1`.
+- **Deterministic Math, Agentic Reasoning:** DuckDB SQL (`R001–R044`) and Python execute 100% of arithmetic, reconciliations, and hard filters. Local quantized GGUF models perform grounded triage with read-only voucher citation verification.
+- **Headless Background Worker:** `engine watch` automatically ingests dropped raw files (Tally XML, GSTR-2B, QuickBooks, Xero, SAP FI, NetSuite CSVs, Bank Statements), runs deterministic rules, and exports structured Excel/HTML workpapers overnight with SQLite WAL (`synchronous=FULL`) crash recovery.
+- **Offline Cryptographic Sovereignty:** Rust-enforced Ed25519 node-locked licensing (`license.edge`) with 2-of-3 hardware matching, anti-clock-rollback guard, export watermarking, and graceful Read-Only expiry mode.
+
+## Verified Benchmarks
+- 738,000+ rows stress-tested across 15 diverse high-volume company audits.
+- 111,000 ledger and GST rows ingested into local DuckDB in ~38 seconds.
+- 5/5 (100%) exact issue-count match with 0 false positives on clean controls.
+- 0.0% cloud dependency (verified offline with Wi-Fi disabled).
+
+## Shipped Products & On-Premise Machine Licensing (Quarterly or Annual Upfront)
+- **ForensicAudit v1.2.0 (Air-Gapped CA Audit Workbench):**
+  - Founding Pilot: ₹24,000/yr or ₹7,500/qtr (1 PC · 20 companies)
+  - Boutique Firm: ₹36,000/yr or ₹10,500/qtr (1 PC · 35 companies)
+  - Mid-Size Firm: ₹90,000/yr or ₹27,000/qtr (3 PCs · Unlimited companies)
+- **EdgeSourcer v2.0.0 (Standalone Local Candidate Sourcing):**
+  - Standalone License: ₹30,000/yr or ₹9,000/qtr (1 PC · Bundled local GGUF + Voice-to-JD STT)
