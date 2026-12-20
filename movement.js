@@ -414,16 +414,259 @@
     targetP = readScrollProgress();
   }, { passive: true });
 
-  // Dot rail click-to-act navigation
+  // Dot rail & Mobile Chapter Dial navigation
   const ACT_STOPS = [0.02, 0.22, 0.40, 0.56, 0.77, 0.88, 0.99];
+  const ACT_LABELS = [
+    "THE MOVEMENT",
+    "THE DIAL",
+    "THE HEARTBEAT",
+    "FOUR QUIET GEARS",
+    "MEASURED PRECISION",
+    "THE WORKBENCHES",
+    "LICENSING",
+  ];
+  const mActNum = document.getElementById("m-act-num");
+  const mActLabel = document.getElementById("m-act-label");
+  const mProgressFill = document.getElementById("m-progress-fill");
+  const mPrev = document.getElementById("m-prev");
+  const mNext = document.getElementById("m-next");
+  let lastActiveAct = -1;
+
+  function scrollToAct(idx) {
+    const track = document.getElementById("story-track");
+    if (!track) return;
+    const clamped = clamp(idx, 0, ACT_STOPS.length - 1);
+    const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+    window.scrollTo({ top: Math.round(ACT_STOPS[clamped] * maxScroll), behavior: "smooth" });
+  }
+
   progressDots.forEach((dot, idx) => {
-    dot.addEventListener("click", () => {
-      const track = document.getElementById("story-track");
-      if (!track) return;
-      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      window.scrollTo({ top: Math.round(ACT_STOPS[idx] * maxScroll), behavior: "smooth" });
-    });
+    dot.addEventListener("click", () => scrollToAct(idx));
   });
+  if (mPrev) mPrev.addEventListener("click", () => scrollToAct(Math.max(0, lastActiveAct - 1)));
+  if (mNext) mNext.addEventListener("click", () => scrollToAct(Math.min(ACT_STOPS.length - 1, lastActiveAct + 1)));
+
+  // =========================================================================
+  // HOROLOGICAL CURSOR & ESCAPEMENT DRAFTING FX (Desktop + Touch Ripples)
+  // =========================================================================
+  const fxCanvas = document.getElementById("cursor-fx");
+  const fxCtx = fxCanvas ? fxCanvas.getContext("2d") : null;
+  const horoCursor = document.getElementById("horo-cursor");
+  const horoReticle = horoCursor ? horoCursor.querySelector(".horo-reticle") : null;
+  const horoJewel = horoCursor ? horoCursor.querySelector(".horo-jewel") : null;
+  const isFinePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  let fxW = window.innerWidth;
+  let fxH = window.innerHeight;
+  function resizeFx() {
+    if (!fxCanvas || !fxCtx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fxW = window.innerWidth;
+    fxH = window.innerHeight;
+    fxCanvas.width = Math.round(fxW * dpr);
+    fxCanvas.height = Math.round(fxH * dpr);
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeFx();
+  window.addEventListener("resize", resizeFx, { passive: true });
+
+  let curX = fxW * 0.5, curY = fxH * 0.5;
+  let retX = curX, retY = curY;
+  let retAngle = 0;
+  let retScale = 1;
+  let targetRetScale = 1;
+  let pointerSeen = false;
+  let lastEmitX = curX, lastEmitY = curY;
+
+  const trail = [];    // { x, y, born }
+  const sparks = [];   // { x, y, vx, vy, born, life, kind, angle }
+  const ripples = [];  // { x, y, born, life }
+
+  function spawnRipple(x, y) {
+    if (reducedMotion) return;
+    ripples.push({ x, y, born: performance.now(), life: 560 });
+    if (ripples.length > 14) ripples.shift();
+  }
+
+  function emitDraftingFx(x, y) {
+    if (reducedMotion) return;
+    const now = performance.now();
+    const dx = x - lastEmitX;
+    const dy = y - lastEmitY;
+    const dist = Math.hypot(dx, dy);
+    trail.push({ x, y, born: now });
+    if (trail.length > 26) trail.shift();
+
+    if (dist > 14) {
+      const ang = Math.atan2(dy, dx);
+      sparks.push({
+        x: x + (Math.random() - 0.5) * 6,
+        y: y + (Math.random() - 0.5) * 6,
+        vx: -Math.cos(ang) * (0.25 + Math.random() * 0.45) + (Math.random() - 0.5) * 0.35,
+        vy: -Math.sin(ang) * (0.25 + Math.random() * 0.45) + (Math.random() - 0.5) * 0.35,
+        born: now,
+        life: 440 + Math.random() * 240,
+        kind: Math.random() < 0.45 ? "cross" : "dot",
+        angle: Math.random() * Math.PI,
+      });
+      if (sparks.length > 44) sparks.shift();
+      lastEmitX = x;
+      lastEmitY = y;
+    }
+  }
+
+  if (isFinePointer && !reducedMotion && horoCursor) {
+    document.body.classList.add("has-horo-cursor");
+    window.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      curX = e.clientX;
+      curY = e.clientY;
+      if (!pointerSeen) {
+        retX = curX;
+        retY = curY;
+        pointerSeen = true;
+        horoCursor.classList.add("visible");
+      }
+      emitDraftingFx(curX, curY);
+      const hit = e.target && e.target.closest && e.target.closest("a, button, .c-node, .prod-tab, .rail-dot");
+      horoCursor.classList.toggle("is-hover", Boolean(hit));
+      targetRetScale = hit ? 1.28 : 1.0;
+    }, { passive: true });
+
+    window.addEventListener("pointerdown", (e) => {
+      horoCursor.classList.add("is-down");
+      targetRetScale = 0.82;
+      spawnRipple(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener("pointerup", () => {
+      horoCursor.classList.remove("is-down");
+      targetRetScale = horoCursor.classList.contains("is-hover") ? 1.28 : 1.0;
+    }, { passive: true });
+
+    document.addEventListener("mouseleave", () => {
+      horoCursor.classList.remove("visible");
+      pointerSeen = false;
+    });
+  } else if (!reducedMotion) {
+    // Touch devices: tactile escapement tap ripples + faint shimmer on drag
+    window.addEventListener("touchstart", (e) => {
+      if (!e.touches || !e.touches.length) return;
+      const t = e.touches[0];
+      lastEmitX = t.clientX;
+      lastEmitY = t.clientY;
+      spawnRipple(t.clientX, t.clientY);
+    }, { passive: true });
+    window.addEventListener("touchmove", (e) => {
+      if (!e.touches || !e.touches.length) return;
+      const t = e.touches[0];
+      emitDraftingFx(t.clientX, t.clientY);
+    }, { passive: true });
+  }
+
+  function renderCursorAndFx(now) {
+    // 1. Update desktop watchmaker loupe reticle
+    if (isFinePointer && pointerSeen && horoReticle && horoJewel) {
+      const dx = curX - retX;
+      const dy = curY - retY;
+      retX += dx * 0.16;
+      retY += dy * 0.16;
+      const speed = Math.hypot(dx, dy);
+      retAngle = (retAngle + 0.18 + speed * 0.35) % 360;
+      retScale += (targetRetScale - retScale) * 0.18;
+
+      horoJewel.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
+      horoReticle.style.transform =
+        `translate3d(${retX.toFixed(1)}px, ${retY.toFixed(1)}px, 0) rotate(${retAngle.toFixed(1)}deg) scale(${retScale.toFixed(3)})`;
+    }
+
+    // 2. Draw horological drafting trail, micro-ticks & escapement ripples
+    if (!fxCtx) return;
+    fxCtx.clearRect(0, 0, fxW, fxH);
+
+    // Prune & draw delicate warm-brass caliper ink trail
+    while (trail.length && now - trail[0].born > 360) trail.shift();
+    if (trail.length > 2) {
+      for (let i = 1; i < trail.length; i++) {
+        const p0 = trail[i - 1];
+        const p1 = trail[i];
+        const age = (now - p1.born) / 360;
+        const alpha = Math.max(0, (1 - age) * 0.28);
+        fxCtx.beginPath();
+        fxCtx.moveTo(p0.x, p0.y);
+        fxCtx.lineTo(p1.x, p1.y);
+        fxCtx.strokeStyle = `rgba(176, 147, 106, ${alpha.toFixed(3)})`;
+        fxCtx.lineWidth = (1 - age) * 1.4;
+        fxCtx.lineCap = "round";
+        fxCtx.stroke();
+      }
+    }
+
+    // Micro horological cross-ticks (+) & sage jewel dots
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      const t = (now - s.born) / s.life;
+      if (t >= 1) { sparks.splice(i, 1); continue; }
+      s.x += s.vx;
+      s.y += s.vy;
+      const alpha = (1 - t) * 0.55;
+      if (s.kind === "cross") {
+        const sz = 2.6 * (1 - t * 0.35);
+        fxCtx.save();
+        fxCtx.translate(s.x, s.y);
+        fxCtx.rotate(s.angle + t * 0.6);
+        fxCtx.strokeStyle = `rgba(74, 97, 86, ${alpha.toFixed(3)})`;
+        fxCtx.lineWidth = 0.85;
+        fxCtx.beginPath();
+        fxCtx.moveTo(-sz, 0); fxCtx.lineTo(sz, 0);
+        fxCtx.moveTo(0, -sz); fxCtx.lineTo(0, sz);
+        fxCtx.stroke();
+        fxCtx.restore();
+      } else {
+        fxCtx.beginPath();
+        fxCtx.arc(s.x, s.y, 1.35 * (1 - t * 0.3), 0, Math.PI * 2);
+        fxCtx.fillStyle = `rgba(176, 147, 106, ${alpha.toFixed(3)})`;
+        fxCtx.fill();
+      }
+    }
+
+    // Concentric escapement click / tap ripples
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const r = ripples[i];
+      const t = (now - r.born) / r.life;
+      if (t >= 1) { ripples.splice(i, 1); continue; }
+      const ease = 1 - Math.pow(1 - t, 3);
+      const rad = 7 + ease * 36;
+      const alpha = (1 - t) * 0.55;
+
+      // Outer brass ring
+      fxCtx.beginPath();
+      fxCtx.arc(r.x, r.y, rad, 0, Math.PI * 2);
+      fxCtx.strokeStyle = `rgba(176, 147, 106, ${alpha.toFixed(3)})`;
+      fxCtx.lineWidth = 1.0;
+      fxCtx.stroke();
+
+      // Inner sage dashed ring + 4 cardinal ticks
+      fxCtx.save();
+      fxCtx.setLineDash([2, 4]);
+      fxCtx.beginPath();
+      fxCtx.arc(r.x, r.y, rad * 0.68, 0, Math.PI * 2);
+      fxCtx.strokeStyle = `rgba(74, 97, 86, ${(alpha * 0.85).toFixed(3)})`;
+      fxCtx.lineWidth = 0.85;
+      fxCtx.stroke();
+      fxCtx.restore();
+
+      for (let k = 0; k < 4; k++) {
+        const a = (k * Math.PI) / 2 + ease * 0.35;
+        fxCtx.beginPath();
+        fxCtx.moveTo(r.x + Math.cos(a) * (rad - 3), r.y + Math.sin(a) * (rad - 3));
+        fxCtx.lineTo(r.x + Math.cos(a) * (rad + 3), r.y + Math.sin(a) * (rad + 3));
+        fxCtx.strokeStyle = `rgba(20, 25, 31, ${(alpha * 0.6).toFixed(3)})`;
+        fxCtx.lineWidth = 0.85;
+        fxCtx.stroke();
+      }
+    }
+  }
 
   // Keyboard arrow navigation between acts
   window.addEventListener("keydown", (e) => {
@@ -563,7 +806,7 @@
     const a7 = smoothstep(0.93, 0.97, p);
     setLayer(stageClosing, a7, (1 - a7) * 20);
 
-    // Update right-edge chapter rail active dot
+    // Update right-edge chapter rail & mobile chapter dial
     let activeAct = 0;
     if (p >= 0.93) activeAct = 6;
     else if (p >= 0.83) activeAct = 5;
@@ -573,6 +816,16 @@
     else if (p >= 0.15) activeAct = 1;
     progressDots.forEach((d, i) => d.classList.toggle("active", i === activeAct));
 
+    if (activeAct !== lastActiveAct) {
+      lastActiveAct = activeAct;
+      if (mActNum) mActNum.textContent = `0${activeAct + 1} / 07`;
+      if (mActLabel) mActLabel.textContent = ACT_LABELS[activeAct];
+    }
+    if (mProgressFill) {
+      mProgressFill.style.width = `${Math.max(6, Math.round(p * 100))}%`;
+    }
+
+    renderCursorAndFx(performance.now());
     requestAnimationFrame(renderFrame);
   }
 

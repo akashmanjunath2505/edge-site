@@ -9,6 +9,22 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- HOROLOGICAL DRAFTING & ESCAPEMENT CANVAS FX -->
+  <canvas id="cursor-fx" aria-hidden="true"></canvas>
+
+  <!-- DESKTOP WATCHMAKER LOUPE CURSOR (Fine pointer only) -->
+  <div id="horo-cursor" aria-hidden="true">
+    <svg class="horo-reticle" width="44" height="44" viewBox="0 0 44 44" fill="none">
+      <circle class="reticle-ring" cx="22" cy="22" r="16" stroke="#4A6156" stroke-width="0.9" stroke-dasharray="2 3.2"/>
+      <circle class="reticle-inner" cx="22" cy="22" r="12" stroke="#B0936A" stroke-width="0.7" opacity="0.65"/>
+      <line x1="22" y1="2" x2="22" y2="7" stroke="#14191F" stroke-width="1"/>
+      <line x1="22" y1="37" x2="22" y2="42" stroke="#14191F" stroke-width="1"/>
+      <line x1="2" y1="22" x2="7" y2="22" stroke="#14191F" stroke-width="1"/>
+      <line x1="37" y1="22" x2="42" y2="22" stroke="#14191F" stroke-width="1"/>
+    </svg>
+    <div class="horo-jewel"></div>
+  </div>
+
   <!-- MINIMALIST PROGRESSIVE TOPBAR -->
   <header class="topbar">
     <a class="topbar-brand" href="#story-track" aria-label="The Edge Company">
@@ -233,28 +249,28 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>ForensicAudit — Founding Pilot</strong></td>
-                <td class="tabular">₹7,500 / qtr</td>
-                <td class="tabular"><strong>₹24,000 / yr</strong></td>
-                <td>1 PC · 20 companies</td>
+                <td class="pt-tier"><strong>ForensicAudit — Founding Pilot</strong></td>
+                <td class="pt-qtr tabular">₹7,500 / qtr</td>
+                <td class="pt-yr tabular"><strong>₹24,000 / yr</strong></td>
+                <td class="pt-scope">1 PC · 20 companies</td>
               </tr>
               <tr>
-                <td><strong>ForensicAudit — Boutique Firm</strong></td>
-                <td class="tabular">₹10,500 / qtr</td>
-                <td class="tabular"><strong>₹36,000 / yr</strong></td>
-                <td>1 PC · 35 companies</td>
+                <td class="pt-tier"><strong>ForensicAudit — Boutique Firm</strong></td>
+                <td class="pt-qtr tabular">₹10,500 / qtr</td>
+                <td class="pt-yr tabular"><strong>₹36,000 / yr</strong></td>
+                <td class="pt-scope">1 PC · 35 companies</td>
               </tr>
               <tr>
-                <td><strong>ForensicAudit — Mid-Size Firm</strong></td>
-                <td class="tabular">₹27,000 / qtr</td>
-                <td class="tabular"><strong>₹90,000 / yr</strong></td>
-                <td>3 PCs · Unlimited</td>
+                <td class="pt-tier"><strong>ForensicAudit — Mid-Size Firm</strong></td>
+                <td class="pt-qtr tabular">₹27,000 / qtr</td>
+                <td class="pt-yr tabular"><strong>₹90,000 / yr</strong></td>
+                <td class="pt-scope">3 PCs · Unlimited</td>
               </tr>
               <tr>
-                <td><strong>EdgeSourcer v2</strong></td>
-                <td class="tabular">₹9,000 / qtr</td>
-                <td class="tabular"><strong>₹30,000 / yr</strong></td>
-                <td>1 PC · Standalone</td>
+                <td class="pt-tier"><strong>EdgeSourcer v2</strong></td>
+                <td class="pt-qtr tabular">₹9,000 / qtr</td>
+                <td class="pt-yr tabular"><strong>₹30,000 / yr</strong></td>
+                <td class="pt-scope">1 PC · Standalone</td>
               </tr>
             </tbody>
           </table>
@@ -272,6 +288,20 @@
 
     </div>
   </div>
+
+  <!-- MOBILE HOROLOGICAL CHAPTER DIAL (<= 768px) -->
+  <nav id="mobile-dial-bar" aria-label="Mobile Story Chapters">
+    <button id="m-prev" class="m-step" aria-label="Previous chapter">‹</button>
+    <div class="m-dial-mid">
+      <div class="m-dial-meta">
+        <span id="m-act-num" class="tabular">01 / 07</span>
+        <span class="m-sep">·</span>
+        <span id="m-act-label">THE MOVEMENT</span>
+      </div>
+      <div class="m-progress-track"><div id="m-progress-fill"></div></div>
+    </div>
+    <button id="m-next" class="m-step" aria-label="Next chapter">›</button>
+  </nav>
 
   <!-- HAIRLINE SCROLL INDICATOR (Act 1 only) -->
   <div id="scroll-hint" aria-hidden="true">
