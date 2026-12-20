@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Security &amp; Air-Gap Architecture — The Edge Company</title>
-  <meta name="description" content="How The Edge Company guarantees 0.0% cloud dependency: 127.0.0.1 loopback binding, SHA-256 ledger hashing, read-only DuckDB citation grounding, and offline Ed25519 licensing." />
+  <meta name="description" content="How The Edge Company guarantees 0.0% cloud dependency: 100% on-device isolation, Cryptographic Audit Fingerprints, deterministic rule verification, and Tamper-Proof Digital Seal licensing." />
   <link rel="canonical" href="https://edge.fadingeek.com/security.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -34,40 +34,40 @@
 <body>
   <header>
     <a class="brand" href="/"><img src="logo.svg" width="24" height="24" alt="The Edge Company" /> The Edge Company</a>
-    <span class="pill">● 127.0.0.1 LOOPBACK ONLY</span>
+    <span class="pill">● 100% ON-DEVICE · ZERO INTERNET</span>
   </header>
   <main>
     <article class="card">
       <div class="eyebrow">Security &amp; Sovereign Architecture</div>
       <h1>Zero-Cloud Verification by Design</h1>
-      <p>Every product shipped by The Edge Company—starting with <strong>ForensicAudit v1.2.0</strong>—is engineered to operate cleanly on an air-gapped workstation with Wi-Fi and Ethernet physically disconnected.</p>
+      <p>Every product shipped by The Edge Company—starting with <strong>ForensicAudit v1.2.0</strong>—is engineered to operate cleanly on an air-gapped office computer with Wi-Fi and Ethernet physically disconnected.</p>
 
-      <h2>1. Strict Loopback Binding (127.0.0.1)</h2>
+      <h2>1. Strict On-Device Isolation</h2>
       <ul>
-        <li>The local quantized LLM sidecar (<code>llama-server</code>) and desktop IPC bind exclusively to <code>127.0.0.1</code>.</li>
-        <li>No third-party AI APIs, no cloud storage buckets, no crash-reporting SDKs, and no background telemetry pings exist in the binary.</li>
-        <li>Auditors can independently verify zero outbound traffic using standard OS socket inspection (<code>ss -tulpn</code> / <code>netstat</code>) or by running a full engagement offline.</li>
+        <li>The <strong>Edge Reasoning Core</strong> and <strong>Edge Desktop Runtime</strong> communicate strictly inside your computer—never over the public internet.</li>
+        <li>Zero cloud APIs, zero cloud storage buckets, zero crash-reporting trackers, and zero background telemetry pings exist in the installed software.</li>
+        <li>Auditors can independently verify zero outbound traffic simply by turning off Wi-Fi and running a full audit engagement start to finish.</li>
       </ul>
 
       <h2>2. Deterministic Math &amp; Citation Grounding</h2>
       <ul>
-        <li>100% of financial arithmetic, split-invoice clustering, duplicate detection, and GSTR-2B reconciliation runs in deterministic local <strong>DuckDB SQL</strong> (<code>R001–R044</code>).</li>
-        <li>Every ingested source file is cryptographically fingerprinted with <strong>SHA-256</strong> on import.</li>
-        <li>Local LLM reasoning uses read-only <code>ToolBox</code> queries against DuckDB; any citation not observed verbatim in non-truncated tool output is stripped and downgraded.</li>
+        <li>100% of financial arithmetic, split-invoice clustering, duplicate detection, and GSTR-2B reconciliation runs in our deterministic <strong>Edge Ledger Engine</strong> (44 verified rules, <code>R001–R044</code>).</li>
+        <li>Every imported source file receives a <strong>Cryptographic Audit Fingerprint</strong> upon ingestion.</li>
+        <li>Every finding produced by the <strong>On-Device Audit Assistant</strong> is cross-checked against actual voucher rows in the Local Audit Vault; unverified references are automatically blocked.</li>
       </ul>
 
-      <h2>3. Offline Cryptographic Licensing</h2>
+      <h2>3. Offline Tamper-Proof Licensing</h2>
       <ul>
-        <li>Machine licenses (<code>license.edge</code>) are verified 100% offline inside the compiled <strong>Rust Tauri v2</strong> layer using <strong>Ed25519</strong> signatures and a 2-of-3 hardware signal match.</li>
-        <li>No license server phone-home is ever required. Operational usage counts (<code>usage_ledger</code>) store zero client names, GSTINs, or financial figures.</li>
+        <li>Machine licenses (<code>license.edge</code>) are verified 100% offline inside the compiled <strong>Edge Desktop Runtime</strong> using a <strong>Tamper-Proof Digital Seal</strong> bound to your office computer.</li>
+        <li>No license server internet check is ever required. Local operational counts never record client names, GSTINs, or financial figures.</li>
       </ul>
 
       <h2>4. Vulnerability Disclosure</h2>
-      <p>To report a security issue, email <a href="mailto:hello@edge.fadingeek.com" style="color:#4a6156;">hello@edge.fadingeek.com</a>. Our RFC 9116 policy is published at <a href="/.well-known/security.txt" style="color:#4a6156;">/.well-known/security.txt</a>.</p>
+      <p>To report a security issue, email <a href="mailto:hello@edge.fadingeek.com" style="color:#4a6156;">hello@edge.fadingeek.com</a>. Our security contact policy is published at <a href="/.well-known/security.txt" style="color:#4a6156;">/.well-known/security.txt</a>.</p>
     </article>
   </main>
   <footer>
-    <span>THE EDGE COMPANY · AIR-GAPPED DETERMINISTIC INFRASTRUCTURE</span>
+    <span>THE EDGE COMPANY · 100% ON-DEVICE · ZERO INTERNET REQUIRED</span>
     <span><a href="/">Home</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
   </footer>
 </body>

@@ -381,20 +381,20 @@
 
   const GEAR_COPY = [
     {
-      title: "01 · Ingestion Gear — Canonical ERP Adapter",
-      sub: "Tally XML & GSTR-2B today; QuickBooks, Xero, SAP & NetSuite CSVs auto-mapped into one SHA-256 ledger.",
+      title: "01 · Ingestion Gear — Canonical Ledger Parser",
+      sub: "Tally XML & GSTR-2B today; QuickBooks, Xero, SAP & NetSuite CSVs auto-mapped into one Tamper-Proof Vault.",
     },
     {
-      title: "02 · Deterministic Gear — DuckDB Rules R001–R044",
-      sub: "100% of financial arithmetic, split-invoice detection, and GST reconciliation executes in deterministic SQL.",
+      title: "02 · Deterministic Gear — Edge Ledger Engine (44 Rules)",
+      sub: "100% of financial arithmetic, split-invoice detection, and GST reconciliation executes in deterministic code.",
     },
     {
-      title: "03 · Continuity Gear — SQLite WAL & Headless Worker",
-      sub: "Drop-folder batch auditing (engine watch) with synchronous=FULL crash-proof checkpoints overnight.",
+      title: "03 · Continuity Gear — Crash-Proof Audit Journal",
+      sub: "Automated drop-folder auditing with crash-proof overnight checkpoints—even after power loss or laptop sleep.",
     },
     {
-      title: "04 · Sovereignty Gear — 127.0.0.1 Grounded AI & Ed25519",
-      sub: "Read-only ToolBox voucher citation proof + offline Rust node-locked licensing. Zero outbound packets.",
+      title: "04 · Sovereignty Gear — On-Device Reasoning Core",
+      sub: "Strict voucher citation checks + offline Tamper-Proof Digital Seal licensing. Zero internet required.",
     },
   ];
 
