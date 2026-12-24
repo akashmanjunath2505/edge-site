@@ -686,16 +686,44 @@
     }
   });
 
-  // Product switcher in Act 6
+  // Product & Proof Media switcher in Act 6
   const prodTabs = Array.from(document.querySelectorAll(".prod-tab"));
   const prodPanels = Array.from(document.querySelectorAll(".prod-panel"));
+  const stageVideos = Array.from(document.querySelectorAll("#stage-products video"));
+
+  function pauseAllStageVideos(exceptEl) {
+    stageVideos.forEach((v) => {
+      if (v !== exceptEl && !v.paused) v.pause();
+    });
+  }
+
+  function activateProdTab(target, autoPlayMuted) {
+    prodTabs.forEach((b) => b.classList.toggle("active", b.getAttribute("data-prod") === target));
+    prodPanels.forEach((panel) => {
+      const isMatch = panel.getAttribute("data-prod") === target;
+      panel.classList.toggle("active", isMatch);
+      const vid = panel.querySelector("video");
+      if (vid) {
+        if (!isMatch) {
+          if (!vid.paused) vid.pause();
+        } else if (autoPlayMuted) {
+          vid.play().catch(() => {});
+        }
+      }
+    });
+  }
+
   prodTabs.forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = btn.getAttribute("data-prod");
-      prodTabs.forEach((b) => b.classList.toggle("active", b === btn));
-      prodPanels.forEach((panel) => {
-        panel.classList.toggle("active", panel.getAttribute("data-prod") === target);
-      });
+      activateProdTab(target, target === "demo");
+    });
+  });
+
+  Array.from(document.querySelectorAll("[data-jump-prod]")).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-jump-prod");
+      activateProdTab(target, true);
     });
   });
 
@@ -795,10 +823,11 @@
     setLayer(stageProof, a5, (1 - a5) * 20);
 
     // -----------------------------------------------------------------
-    // ACT 6: THE WORKBENCHES + 2-MIN DEMO (0.83 - 0.94)
+    // ACT 6: THE WORKBENCHES + PROOF REELS (0.83 - 0.94)
     // -----------------------------------------------------------------
     const a6 = actAlpha(p, 0.83, 0.87, 0.92, 0.95);
     setLayer(stageProducts, a6, (1 - a6) * 20);
+    if (a6 < 0.15) pauseAllStageVideos(null);
 
     // -----------------------------------------------------------------
     // ACT 7: QUIET CLOSING & LICENSING (0.93 - 1.00)

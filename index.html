@@ -298,7 +298,7 @@
             </div>
             <div class="metric">
               <strong>0.0%</strong>
-              <span>Cloud dependency · 100% on-device with zero internet required</span>
+              <span>Outbound telemetry · 100% on-device with zero internet required</span>
             </div>
           </div>
           <div class="proof-rule"></div>
@@ -311,6 +311,8 @@
           <div class="hb-sub-mono">Shipped Products · Compounding Into edge-kernel</div>
           <div class="prod-switcher">
             <button class="prod-tab active" data-prod="audit">ForensicAudit v1.2.0</button>
+            <button class="prod-tab" data-prod="demo">Product Demo (1:35)</button>
+            <button class="prod-tab" data-prod="manifesto">Manifesto (0:58)</button>
             <button class="prod-tab" data-prod="sourcer">EdgeSourcer v2.0.0</button>
           </div>
 
@@ -321,9 +323,56 @@
             </p>
             <div class="prod-specs">
               <div><strong>44 Deterministic Rules</strong>Edge Ledger Engine (R001–R044)</div>
-              <div><strong>2-Min Split-Screen Demo</strong>51,749 rows audited live offline</div>
+              <div><strong>1:35 Live Proof Demo</strong>51,749 rows audited live offline</div>
               <div><strong>Tamper-Proof Seal</strong>Offline machine-bound licensing</div>
             </div>
+            <div class="prod-actions">
+              <button class="btn-inline-proof" data-jump-prod="demo">▶ Watch 1:35 Product Proof Demo</button>
+              <button class="btn-inline-ghost" data-jump-prod="manifesto">▶ Watch 0:58 Brand Manifesto</button>
+            </div>
+          </div>
+
+          <div class="prod-panel prod-panel-media" data-prod="demo">
+            <div class="media-head">
+              <h3>ForensicAudit v1.2.0 — Live Offline Proof Demo (1:35)</h3>
+              <span class="sha-tag">● Silent Master · Wi-Fi Off</span>
+            </div>
+            <div class="video-frame">
+              <video
+                id="vid-demo"
+                controls
+                muted
+                playsinline
+                preload="metadata"
+                poster="media/demo-poster.jpg"
+              >
+                <source src="media/ForensicAudit_Product_Demo_Clean.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p class="media-caption">
+              Unedited on-device run: 51,749 ledger rows ingested, 44 deterministic rules executed, and watermarked Client Query Sheets &amp; Management Letters exported with zero outbound telemetry.
+            </p>
+          </div>
+
+          <div class="prod-panel prod-panel-media" data-prod="manifesto">
+            <div class="media-head">
+              <h3>The Edge Company — Brand Manifesto (0:58)</h3>
+              <span class="sha-tag">● Sound On · Air-Gapped AI</span>
+            </div>
+            <div class="video-frame">
+              <video
+                id="vid-manifesto"
+                controls
+                playsinline
+                preload="metadata"
+                poster="media/manifesto-poster.jpg"
+              >
+                <source src="media/The_Edge_Company_Manifesto.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p class="media-caption">
+              Hundreds of quiet movements working in unbroken discipline—building the sovereign deterministic runtime for regulated work.
+            </p>
           </div>
 
           <div class="prod-panel" data-prod="sourcer">
