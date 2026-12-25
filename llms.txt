@@ -11,9 +11,9 @@ The Edge Company builds 100% on-device, standalone, autonomous desktop software 
 
 ## Architecture Principles
 - **100% On-Device (Zero Internet Required):** Zero cloud APIs, zero telemetry. Runs cleanly with Wi-Fi physically turned off.
-- **Deterministic Math, Grounded Reasoning:** The Edge Ledger Engine executes 100% of financial arithmetic, reconciliations, and hard filters across 44 audit rules (`R001–R044`). The Edge Reasoning Core performs grounded review with strict voucher citation verification.
-- **Automated Background Audit Pipeline:** Drop raw files (Tally XML, GSTR-2B, QuickBooks, Xero, SAP, NetSuite CSVs, Bank Statements) into a folder; the Crash-Proof Audit Journal runs checks overnight and exports formatted Excel and Management Letter workpapers automatically.
-- **Offline Tamper-Proof Licensing:** Offline Tamper-Proof Digital Seal (`license.edge`) bound to your office computer, with export watermarking and graceful Read-Only expiry mode so past workpapers always remain readable.
+- **Deterministic Math, Grounded Deep-Forensics:** The Edge Ledger Engine executes 100% of financial arithmetic, reconciliations, and hard filters across 44 audit rules (`R001–R044`). In v1.3.0, the Governance Cross-Examiner extracts binding rules from Bylaws, Board Resolutions, and MSAs and tests 100% of ledgers against them with dual document + voucher citations; the Document Integrity Engine inspects raw PDF binary structure, producer headers, modification dates, and hidden revision layers; and the Footnote Contradiction Hunter surfaces buried 7pt footnotes contradicting bank statements, filters alerts through an adversarial Red-Team Critique pass, and drafts ICAI FAIS 340 interrogation playbooks.
+- **Hardware-Adaptive Thermal-Safe Overnight Execution:** The Adaptive Thermal Governor supports 4GB–32GB+ office laptops via 2k–4k token micro-context slicing, 50–65% thread caps at low OS priority, 75°C thermal duty-cycling, and a Crash-Proof Audit Journal for zero-loss overnight pause/resume.
+- **Ed25519 Node-Locked Offline Licensing:** Cryptographically signed Ed25519 machine licenses (`license.edge`) bound to your office computer with anti-clock-rollback protection, watermarked exports, and graceful Read-Only expiry mode so past workpapers always remain readable.
 
 ## Verified Benchmarks
 - 738,000+ rows stress-tested across 15 diverse high-volume company audits.
@@ -22,7 +22,7 @@ The Edge Company builds 100% on-device, standalone, autonomous desktop software 
 - 0.0% cloud dependency (verified offline with Wi-Fi disabled).
 
 ## Shipped Products & On-Premise Machine Licensing (Quarterly or Annual Upfront)
-- **ForensicAudit v1.2.0 (Air-Gapped CA Audit Workbench):**
+- **ForensicAudit v1.3.0 (Autonomous Deep-Forensic Edition — Air-Gapped CA Audit Workbench):**
   - Founding Pilot: ₹24,000/yr or ₹7,500/qtr (1 PC · 20 companies)
   - Boutique Firm: ₹36,000/yr or ₹10,500/qtr (1 PC · 35 companies)
   - Mid-Size Firm: ₹90,000/yr or ₹27,000/qtr (3 PCs · Unlimited companies)

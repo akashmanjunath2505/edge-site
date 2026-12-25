@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Security &amp; Air-Gap Architecture — The Edge Company</title>
-  <meta name="description" content="How The Edge Company guarantees 0.0% cloud dependency: 100% on-device isolation, Cryptographic Audit Fingerprints, deterministic rule verification, and Tamper-Proof Digital Seal licensing." />
+  <meta name="description" content="How The Edge Company guarantees 0.0% cloud dependency in ForensicAudit v1.3.0: strict on-device isolation, local PDF binary tampering checks, hardware-adaptive thermal-safe execution, and Ed25519 node-locked offline licensing." />
   <link rel="canonical" href="https://edge.fadingeek.com/security.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -40,7 +40,7 @@
     <article class="card">
       <div class="eyebrow">Security &amp; Sovereign Architecture</div>
       <h1>Zero-Cloud Verification by Design</h1>
-      <p>Every product shipped by The Edge Company—starting with <strong>ForensicAudit v1.2.0</strong>—is engineered to operate cleanly on an air-gapped office computer with Wi-Fi and Ethernet physically disconnected.</p>
+      <p>Every product shipped by The Edge Company—starting with <strong>ForensicAudit v1.3.0 (Autonomous Deep-Forensic Edition)</strong>—is engineered to operate cleanly on an air-gapped office computer with Wi-Fi and Ethernet physically disconnected.</p>
 
       <h2>1. Strict On-Device Isolation</h2>
       <ul>
@@ -49,20 +49,28 @@
         <li>Auditors can independently verify zero outbound traffic simply by turning off Wi-Fi and running a full audit engagement start to finish.</li>
       </ul>
 
-      <h2>2. Deterministic Math &amp; Citation Grounding</h2>
+      <h2>2. Deterministic Math, Local Document Integrity &amp; Dual Citation Grounding</h2>
       <ul>
         <li>100% of financial arithmetic, split-invoice clustering, duplicate detection, and GSTR-2B reconciliation runs in our deterministic <strong>Edge Ledger Engine</strong> (44 verified rules, <code>R001–R044</code>).</li>
-        <li>Every imported source file receives a <strong>Cryptographic Audit Fingerprint</strong> upon ingestion.</li>
-        <li>Every finding produced by the <strong>On-Device Audit Assistant</strong> is cross-checked against actual voucher rows in the Local Audit Vault; unverified references are automatically blocked.</li>
+        <li>Every imported ledger and unstructured governance PDF (Articles of Association, Board Resolutions, MSAs, Bank Statements) receives a <strong>SHA-256 Cryptographic Audit Fingerprint</strong> upon ingestion.</li>
+        <li>Our <strong>Document Integrity Engine</strong> inspects raw PDF binary structure, producer/creator metadata, post-issuance modification timestamps, and incremental revision markers (<code>%%EOF</code>) entirely offline—never uploading client documents to external verification APIs.</li>
+        <li>Every governance violation and footnote contradiction carries <strong>dual provenance</strong> (exact document page/clause + verified voucher ID) and must survive an adversarial <strong>Red-Team Critique</strong> pass before appearing as a confirmed exception.</li>
       </ul>
 
-      <h2>3. Offline Tamper-Proof Licensing</h2>
+      <h2>3. Hardware-Adaptive, Thermal-Safe Overnight Execution</h2>
       <ul>
-        <li>Machine licenses (<code>license.edge</code>) are verified 100% offline inside the compiled <strong>Edge Desktop Runtime</strong> using a <strong>Tamper-Proof Digital Seal</strong> bound to your office computer.</li>
-        <li>No license server internet check is ever required. Local operational counts never record client names, GSTINs, or financial figures.</li>
+        <li>The <strong>Adaptive Thermal Governor</strong> automatically profiles available RAM (4GB, 8GB, 16GB, 32GB+) and physical CPU cores at startup, capping local inference threads to 50–65% of cores at low OS priority so office PCs remain responsive.</li>
+        <li><strong>Micro-Context Slicing</strong> bounds every reasoning packet to 2k–4k tokens so memory stays predictable even on 4GB–8GB laptops.</li>
+        <li>Active thermal duty-cycling monitors CPU temperature and automatically inserts cool-down pauses above <strong>75°C</strong> until temperatures drop below 68°C, persisting every atomic step to the <strong>Crash-Proof Audit Journal</strong> for zero-loss overnight pause/resume.</li>
       </ul>
 
-      <h2>4. Vulnerability Disclosure</h2>
+      <h2>4. Ed25519 Node-Locked Offline Licensing</h2>
+      <ul>
+        <li>Machine licenses (<code>license.edge</code>) are cryptographically signed with <strong>Ed25519</strong> and verified 100% offline inside the compiled <strong>Edge Desktop Runtime</strong> against your computer's hardware fingerprint, with anti-clock-rollback protection.</li>
+        <li>No license server internet check is ever required. Exported Excel workbooks and Management Letters carry firm-bound watermarks, and expired licenses degrade gracefully to Read-Only mode so historical workpapers always remain accessible.</li>
+      </ul>
+
+      <h2>5. Vulnerability Disclosure</h2>
       <p>To report a security issue, email <a href="mailto:hello@edge.fadingeek.com" style="color:#4a6156;">hello@edge.fadingeek.com</a>. Our security contact policy is published at <a href="/.well-known/security.txt" style="color:#4a6156;">/.well-known/security.txt</a>.</p>
     </article>
   </main>
