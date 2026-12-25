@@ -11,7 +11,7 @@ The Edge Company builds 100% on-device, standalone, autonomous desktop software 
 
 ## Architecture Principles
 - **100% On-Device (Zero Internet Required):** Zero cloud APIs, zero telemetry. Runs cleanly with Wi-Fi physically turned off.
-- **Deterministic Math, Grounded Deep-Forensics:** The Edge Ledger Engine executes 100% of financial arithmetic, reconciliations, and hard filters across 44 audit rules (`R001–R044`). In v1.3.0, the Governance Cross-Examiner extracts binding rules from Bylaws, Board Resolutions, and MSAs and tests 100% of ledgers against them with dual document + voucher citations; the Document Integrity Engine inspects raw PDF binary structure, producer headers, modification dates, and hidden revision layers; and the Footnote Contradiction Hunter surfaces buried 7pt footnotes contradicting bank statements, filters alerts through an adversarial Red-Team Critique pass, and drafts ICAI FAIS 340 interrogation playbooks.
+- **Deterministic Math, Grounded Deep-Forensics & Statutory Audit (v2.0.0):** The Edge Ledger Engine executes 100% of financial arithmetic across 44 fraud rules (`R001–R044`), PBC Completeness Gate, Schedule III Financial Statements (`₹0.00` tie-out), Form 3CD Tax Audit clauses, 4-Way GST Annual Reconciliation, and CARO 2020. Offline OCR reads scanned Indian PDFs locally; the Governance Cross-Examiner, Document Integrity Engine, and Footnote Contradiction Hunter catch hidden breaches with verified Red-Team filtering; and our Stage 5 Deterministic Citation Gate verifies 100% of figures before emitting a Sign-Ready Statutory Audit Binder PDF.
 - **Hardware-Adaptive Thermal-Safe Overnight Execution:** The Adaptive Thermal Governor supports 4GB–32GB+ office laptops via 2k–4k token micro-context slicing, 50–65% thread caps at low OS priority, 75°C thermal duty-cycling, and a Crash-Proof Audit Journal for zero-loss overnight pause/resume.
 - **Ed25519 Node-Locked Offline Licensing:** Cryptographically signed Ed25519 machine licenses (`license.edge`) bound to your office computer with anti-clock-rollback protection, watermarked exports, and graceful Read-Only expiry mode so past workpapers always remain readable.
 
@@ -22,7 +22,7 @@ The Edge Company builds 100% on-device, standalone, autonomous desktop software 
 - 0.0% cloud dependency (verified offline with Wi-Fi disabled).
 
 ## Shipped Products & On-Premise Machine Licensing (Quarterly or Annual Upfront)
-- **ForensicAudit v1.3.0 (Autonomous Deep-Forensic Edition — Air-Gapped CA Audit Workbench):**
+- **ForensicAudit v2.0.0 (Autonomous Statutory & Forensic CA Engine — All-in-One Air-Gapped Workbench):**
   - Founding Pilot: ₹24,000/yr or ₹7,500/qtr (1 PC · 20 companies)
   - Boutique Firm: ₹36,000/yr or ₹10,500/qtr (1 PC · 35 companies)
   - Mid-Size Firm: ₹90,000/yr or ₹27,000/qtr (3 PCs · Unlimited companies)
